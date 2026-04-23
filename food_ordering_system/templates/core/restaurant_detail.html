@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ restaurant.name }} | QuickBite</title>
+    <link rel="stylesheet" href="{% static 'css/restaurant_detail.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="restaurant-page">
+
+    <!-- Hero Section -->
+    <section class="restaurant-hero">
+        <img src="{% static 'images/restaurant-hero.jpg' %}" alt="{{ restaurant.name }}">
+        <div class="hero-overlay"></div>
+
+        <div class="hero-top">
+            <a href="{% url 'home' %}" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <a href="{% url 'orders' %}" class="cart-btn">
+                <i class="fa-solid fa-bag-shopping"></i>
+            </a>
+        </div>
+
+        <div class="hero-content">
+            <p class="hero-tag">PREMIUM RESTAURANT</p>
+            <h1>{{ restaurant.name }}</h1>
+            <p class="hero-meta">
+                Fast Food • 4.8 ★
+            </p>
+        </div>
+    </section>
+
+    <!-- Main White/Dark Card Area -->
+    <section class="restaurant-body">
+
+        <!-- Search and Filter -->
+        <div class="restaurant-tools">
+            <div class="food-search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search foods in this restaurant...">
+            </div>
+
+            <div class="filter-btn">
+                <i class="fa-solid fa-sliders"></i>
+            </div>
+        </div>
+
+        <!-- Section Header -->
+        <div class="menu-header">
+            <h2>Menu</h2>
+            <div class="menu-tabs">
+                <button class="active">All</button>
+                <button>Burger</button>
+                <button>Pizza</button>
+                <button>Drinks</button>
+            </div>
+        </div>
+
+        <!-- Dishes -->
+        <div class="dishes-grid">
+            {% for dish in dishes %}
+                <a href="#" class="dish-card">
+                    <div class="dish-image-wrap">
+                        <img src="{% static 'images/burger1.jpg' %}" alt="{{ dish.name }}">
+                        <span class="dish-more">
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </span>
+                    </div>
+
+                    <div class="dish-info">
+                        <h3>{{ dish.name }}</h3>
+                        <p>{{ dish.description|truncatewords:8 }}</p>
+                        <span>₦{{ dish.price }}</span>
+                    </div>
+                </a>
+            {% empty %}
+                <p class="empty-text">No dishes available.</p>
+            {% endfor %}
+        </div>
+
+        <!-- Owner Card -->
+        <div class="owner-card">
+            <div class="owner-left">
+                <div class="owner-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="owner-info">
+                    <small>Restaurant Owner</small>
+                    <h3>{{ restaurant.owner.username|default:"Owner Name" }}</h3>
+                    <p>Available for restaurant updates and support.</p>
+                </div>
+            </div>
+
+            <a href="#" class="owner-action">Contact</a>
+        </div>
+
+    </section>
+</div>
+
+<!-- Mobile Bottom Nav -->
+<nav class="mobile-bottom-nav">
+    <a href="{% url 'home' %}">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="#" class="active">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span>Search</span>
+    </a>
+
+    <a href="{% url 'orders' %}">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span>Orders</span>
+    </a>
+
+    <a href="#">
+        <i class="fa-regular fa-comment"></i>
+        <span>Support</span>
+    </a>
+
+    <a href="#">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+    </a>
+</nav>
+
+</body>
+</html>

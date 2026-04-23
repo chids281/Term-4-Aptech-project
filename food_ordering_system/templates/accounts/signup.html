@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body class="signup-page">
+
+    <div class="auth-split-card">
+        <div class="auth-left">
+            <h2>WELCOME<br>TO</h2><h1>QUICKBITE</h1>
+            <p>
+                Join our food ordering platform and explore premium meals,
+                restaurants, and a smooth ordering experience.
+            </p>
+        </div>
+
+        <div class="auth-right">
+            <h2>Sign Up</h2>
+
+            <form method="post" class="auth-modern-form">
+                {% csrf_token %}
+
+                {{ form.non_field_errors }}
+
+                <div class="form-group">
+                    {{ form.username.errors }}
+                    {{ form.username }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.email.errors }}
+                    {{ form.email }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.role.errors }}
+                    {{ form.role }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.password1.errors }}
+                    {{ form.password1 }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.password2.errors }}
+                    {{ form.password2 }}
+                </div>
+
+                <button type="submit" class="modern-btn">Sign up</button>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <a href="{% url 'login' %}">Login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

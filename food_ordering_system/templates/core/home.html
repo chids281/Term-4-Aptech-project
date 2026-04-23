@@ -1,0 +1,211 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBite | Home</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- Profile Side Panel -->
+        <aside class="profile-panel" id="profilePanel">
+            <div class="profile-header">
+                <h2>My Profile</h2>
+                <button class="close-profile" onclick="toggleProfile()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="profile-content">
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <form class="profile-info">
+                    <label>Username</label>
+                    <input type="text" value="{{ request.user.username }}">
+
+                    <label>Email</label>
+                    <input type="email" value="{{ request.user.email }}">
+
+                    <label>Phone</label>
+                    <input type="text" value="{{ request.user.phone|default:'' }}">
+
+                    <label>Address</label>
+                    <textarea>{{ request.user.address|default:'' }}</textarea>
+
+                    <button type="submit" class="save-btn">Save Changes</button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="welcome-text">
+                    <h1>Hey, {{ request.user.username }}</h1>
+                    <p>Ready to order something delicious?</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <a href="{% url 'orders' %}" class="cart-trigger" title="Orders / Cart">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </a>
+
+                    <button class="profile-trigger" onclick="toggleProfile()" title="Profile">
+                        <i class="fa-solid fa-user"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Restaurant Search -->
+            <section class="search-section">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                        type="text"
+                        id="restaurantSearch"
+                        placeholder="Search restaurant..."
+                    >
+                </div>
+            </section>
+
+            <!-- Premium Banner FIRST -->
+            <section class="hero-banner">
+                <div class="hero-overlay">
+                    <p class="small-tag">PREMIUM</p>
+                    <h2>Menu<br>Recipe</h2>
+                    <p class="hero-text">
+                        Explore premium restaurants and enjoy a smooth food ordering experience.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Restaurant Suggestions AFTER premium banner -->
+            <section class="restaurant-suggestions-section">
+                <div class="section-header">
+                    <h3>Restaurants</h3>
+                    <a href="#">View all</a>
+                </div>
+
+                <div class="search-suggestions">
+                    <a href="#" class="suggestion-card">
+                        <img src="{% static 'images/restaurant1.jpg' %}" alt="Restaurant">
+                        <div class="suggestion-info">
+                            <h4>Golden Spoon</h4>
+                            <p>Continental • 4.8 ★</p>
+                        </div>
+                    </a>
+
+                    <a href="#" class="suggestion-card">
+                        <img src="{% static 'images/restaurant2.jpg' %}" alt="Restaurant">
+                        <div class="suggestion-info">
+                            <h4>Quick Grill House</h4>
+                            <p>Grills • 4.6 ★</p>
+                        </div>
+                    </a>
+
+                    <a href="#" class="suggestion-card">
+                        <img src="{% static 'images/restaurant3.jpg' %}" alt="Restaurant">
+                        <div class="suggestion-info">
+                            <h4>Naija Kitchen</h4>
+                            <p>Local Meals • 4.7 ★</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Meal Categories -->
+            <section class="category-section">
+                <div class="section-header">
+                    <h3>Meal Category</h3>
+                    <a href="#">View all</a>
+                </div>
+
+                <div class="category-list">
+                    <button>Burger</button>
+                    <button>Pizza</button>
+                    <button>Salad</button>
+                    <button>Biryani</button>
+                </div>
+            </section>
+
+            <!-- Featured Meals -->
+            <section class="featured-section">
+                <div class="food-grid">
+                    <a href="#" class="food-card">
+                        <img src="{% static 'images/burger1.jpg' %}" alt="Food">
+                        <div class="food-info">
+                            <h4>Chicken Burger</h4>
+                            <p>30 min • Easy level</p>
+                            <span>₦7,900</span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="food-card">
+                        <img src="{% static 'images/burger2.jpg' %}" alt="Food">
+                        <div class="food-info">
+                            <h4>Loaded Burger</h4>
+                            <p>15 min • Hard level</p>
+                            <span>₦7,500</span>
+                        </div>
+                    </a>
+
+                    <a href="#" class="food-card">
+                        <img src="{% static 'images/burger3.jpg' %}" alt="Food">
+                        <div class="food-info">
+                            <h4>Cheese Delight</h4>
+                            <p>20 min • Medium level</p>
+                            <span>₦6,800</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav">
+        <a href="{% url 'home' %}" class="active">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Search</span>
+        </a>
+
+        <a href="{% url 'orders' %}">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span>Orders</span>
+        </a>
+
+        <a href="#">
+            <i class="fa-regular fa-comment"></i>
+            <span>Support</span>
+        </a>
+
+        <a href="#" onclick="toggleProfile(); return false;">
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <script>
+        function toggleProfile() {
+            document.getElementById("profilePanel").classList.toggle("open");
+            document.getElementById("mainContent").classList.toggle("shrink");
+        }
+    </script>
+
+</body>
+</html>
